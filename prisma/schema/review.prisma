@@ -1,0 +1,17 @@
+model Review {
+  id          String   @id @default(uuid())
+
+  customerId  String
+  gearId      String
+
+  rating      Int
+  comment     String?
+
+  createdAt   DateTime @default(now())
+
+  // Relations
+  customer    User @relation(fields: [customerId], references: [id])
+  gear        Gear @relation(fields: [gearId], references: [id])
+
+  @@map("reviews")
+}
